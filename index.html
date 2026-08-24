@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hollandia Milk Caps</title>
+  <style>
+    :root {
+      --teal: #087f8c;
+      --ink: #064b55;
+      --mint: #d9f7f3;
+      --cream: #fff8ec;
+      --coral: #ff6b6b;
+      --lime: #d9f99d;
+      --aqua: #30c6b2;
+      --orange: #ff9f43;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--teal);
+      background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,.16) 0 2px, transparent 3px), radial-gradient(circle at 80% 75%, rgba(255,255,255,.12) 0 2px, transparent 3px);
+      background-size: 34px 34px, 46px 46px;
+    }
+
+    header { min-height: 100vh; padding: 28px 7vw 70px; display: flex; flex-direction: column; }
+    nav { width: min(1180px, 100%); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { color: white; font-size: 1.3rem; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+    nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    nav a { color: white; font-weight: bold; text-decoration: none; }
+    nav a:hover, nav a:focus { color: var(--lime); }
+
+    .hero { width: min(1180px, 100%); margin: auto; display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: 50px; }
+    h1 { margin: 0 0 24px; color: white; font-size: clamp(3rem, 8vw, 7rem); line-height: .9; }
+    .hero p { max-width: 490px; color: var(--mint); font-size: 1.2rem; line-height: 1.6; }
+    .button { display: inline-block; padding: 14px 22px; color: var(--ink); background: var(--lime); border: 0; border-radius: 3px; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; }
+    .button:hover, .button:focus { background: white; }
+
+    .cap-display { width: 100%; border-collapse: collapse; background: rgba(255,255,255,.12); border: 4px solid white; border-radius: 8px; overflow: hidden; box-shadow: 10px 10px 0 rgba(0,36,84,.25); }
+    .cap-display th, .cap-display td { padding: 20px 18px; border-bottom: 3px solid white; color: white; text-align: left; }
+    .cap-display th { color: var(--lime); background: var(--ink); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+    .cap-display tbody tr:nth-child(1) { background: rgba(255,107,107,.72); }
+    .cap-display tbody tr:nth-child(2) { background: rgba(217,249,157,.72); }
+    .cap-display tbody tr:nth-child(3) { background: rgba(48,198,178,.72); }
+    .cap-display tbody tr:nth-child(4) { background: rgba(255,159,67,.72); }
+    .cap-display tr:last-child td { border-bottom: 0; }
+    .cap-display a { color: var(--ink); font-weight: bold; }
+    .cap-link { display: inline-block; text-decoration: none; }
+    .cap-link:hover .cap, .cap-link:focus .cap { transform: scale(1.08); }
+    .cap { width: 88px; aspect-ratio: 1; display: grid; place-items: center; border: 4px solid white; border-radius: 50%; color: white; font-size: .8rem; font-weight: bold; text-align: center; text-transform: uppercase; box-shadow: 4px 5px 0 rgba(0,36,84,.25); }
+    .fresh { background: var(--coral); }
+    .pure { background: var(--lime); color: var(--ink); }
+    .local { background: var(--aqua); }
+    .since { background: var(--orange); }
+
+    main { background: var(--cream); }
+    section { max-width: 1180px; margin: 0 auto; padding: 90px 7vw; }
+    section h2 { margin: 0 0 16px; font-size: clamp(2rem, 4vw, 3.4rem); }
+    section p { max-width: 650px; font-size: 1.1rem; line-height: 1.7; }
+    .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
+    .content-card { padding: 25px; border-top: 6px solid var(--teal); background: var(--mint); }
+    .content-card h3 { margin-top: 0; font-size: 1.35rem; }
+
+    #contact { color: white; background: var(--ink); }
+    #contact p { color: var(--mint); }
+    #contact a { color: var(--lime); }
+    .contact-form { display: grid; gap: 14px; max-width: 620px; margin-top: 28px; }
+    .contact-form label { color: var(--mint); font-weight: bold; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 14px; border: 2px solid var(--mint); border-radius: 3px; color: var(--ink); background: white; font: inherit; }
+    .contact-form textarea { min-height: 130px; resize: vertical; }
+    .form-note { margin: 0; color: var(--mint); font-size: .9rem; }
+    footer { padding: 25px 7vw; color: var(--mint); background: #043840; text-align: center; }
+
+    @media (max-width: 760px) {
+      nav { align-items: flex-start; flex-direction: column; }
+      nav ul { gap: 14px; flex-wrap: wrap; }
+      .hero { grid-template-columns: 1fr; gap: 40px; }
+      .cap-display { font-size: .9rem; }
+      .cap-display th, .cap-display td { padding: 14px 8px; }
+      .cap { width: 66px; font-size: .65rem; }
+      .content-grid { grid-template-columns: 1fr; }
+      section { padding-top: 65px; padding-bottom: 65px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <nav aria-label="Main navigation">
+      <div class="brand">Hollandia Milk Caps</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#content">Content</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://www.facebook.com/search/pages/?q=Hollandia%20Milk" target="_blank" rel="noopener">Hollandia Milk on Facebook</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <h1>Milk with<br>meaning.</h1>
+        <p>A polished collection celebrating dairy milk, bottle-cap design, and the years behind each memorable label.</p>
+        <a class="button" href="#content">Explore the collection</a>
+      </div>
+      <table class="cap-display" aria-label="Colorful Hollandia milk caps">
+        <thead><tr><th>Cap</th><th>Milk type</th><th>Production year</th><th>Story</th></tr></thead>
+        <tbody>
+          <tr><td><a class="cap-link" href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener"><div class="cap fresh">Fresh<br>Daily</div></a></td><td><a href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener">Fresh dairy milk</a></td><td>2026</td><td>Collected every morning</td></tr>
+          <tr><td><a class="cap-link" href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener"><div class="cap pure">Pure<br>Milk</div></a></td><td><a href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener">Pure whole milk</a></td><td>2026</td><td>Rich and creamy</td></tr>
+          <tr><td><a class="cap-link" href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener"><div class="cap local">Local<br>Dairy</div></a></td><td><a href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener">Local farm milk</a></td><td>2025</td><td>From nearby fields</td></tr>
+          <tr><td><a class="cap-link" href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener"><div class="cap since">Since<br>1954</div></a></td><td><a href="https://en.wikipedia.org/wiki/Milk" target="_blank" rel="noopener">Traditional milk</a></td><td>1954</td><td>A family dairy classic</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </header>
+
+  <main>
+    <section id="content">
+      <h2>A pocket-sized history</h2>
+      <p>Before plastic cartons and digital labels, a simple metal cap sealed the bottle and carried a whole identity. Each color and tiny mark made everyday milk feel local.</p>
+      <div class="content-grid">
+        <article class="content-card"><h3>Collect</h3><p>Look for unusual colors, dairy names, dates, and raised lettering.</p></article>
+        <article class="content-card"><h3>Remember</h3><p>Every cap can connect us to a farm, a neighborhood, or a morning routine.</p></article>
+        <article class="content-card"><h3>Share</h3><p>Swap your favorite finds and keep the stories behind them alive.</p></article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact us</h2>
+      <p>Email: <a href="mailto:hello@milkcaps.example?subject=Milk%20Caps%20Enquiry">hello@milkcaps.example</a></p>
+      <p>Phone: <a href="tel:09023092093">09023092093</a></p>
+      <p>Follow <a href="https://www.facebook.com/search/pages/?q=Hollandia%20Milk" target="_blank" rel="noopener">Hollandia Milk on Facebook</a>.</p>
+      <form class="contact-form" id="contact-form">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" required>
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+        <button class="button" type="submit">Open Gmail</button>
+        <p class="form-note">Your message will open in Gmail ready to send.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Hollandia Milk Caps &copy; 2026 &middot; Powered by Poda</footer>
+
+  <script>
+    const contactForm = document.querySelector('#contact-form');
+    const recipient = 'hello@milkcaps.example';
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(contactForm);
+      const subject = 'Milk Caps Enquiry';
+      const body = `Name: ${formData.get('name')}\nEmail: ${formData.get('email')}\n\n${formData.get('message')}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const gmailWindow = window.open(gmailUrl, '_blank', 'noopener');
+      if (!gmailWindow) window.location.href = mailtoUrl;
+    });
+  </script>
+</body>
+</html>
